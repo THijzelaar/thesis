@@ -1,0 +1,17 @@
+{
+  "_comment": "Local config for thesis/. Paths mirror paper/config.yaml + extras for thesis-only chapters. Override with THESIS_<KEY> env vars.",
+
+  "paths": {
+    "results_base":              "C:\\Users\\20203080\\OneDrive - TU Eindhoven\\Documents\\Uni\\Thesis\\Results\\Leukemia_split",
+    "data_input":                "D:\\000 - Data Tijmen",
+    "results_base_pleural":      "C:\\Users\\20203080\\OneDrive - TU Eindhoven\\Documents\\Uni\\Thesis\\Results\\Pleural Samples\\Analysis",
+    "data_input_pleural":        "D:\\000 - Data Tijmen\\Pleural Samples\\Analysis",
+    "deepspt_models":            "../DeepSPT/_Data/Simulated_diffusion_tracks",
+    "cellline_results":          "C:\\Users\\20203080\\OneDrive - TU Eindhoven\\Documents\\Uni\\Thesis\\Results\\cell_lines_split",
+    "leukemia_split_results":    "C:\\Users\\20203080\\OneDrive - TU Eindhoven\\Documents\\Uni\\Thesis\\Results\\Leukemia_split",
+    "pleural_analysis_results":  "C:\\Users\\20203080\\OneDrive - TU Eindhoven\\Documents\\Uni\\Thesis\\Results\\Pleural Samples\\Analysis",
+    "thesis_outputs":            "C:\\Users\\20203080\\OneDrive - TU Eindhoven\\Documents\\Uni\\Thesis\\Results\\Thesis_Figures"
+  },
+
+  "outputs": {}
+}

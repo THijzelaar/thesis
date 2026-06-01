@@ -1,0 +1,42 @@
+{
+  "_comment": "Copy this file to thesis/config.json and edit paths to match your machine. Environment variables (THESIS_<KEY>) override any value here.",
+
+  "paths": {
+    "results_base":              "REPLACE_WITH_ABSOLUTE_PATH_TO_RECEPTOR_FINGERPRINT_ROOT",
+    "data_input":                "REPLACE_WITH_ABSOLUTE_PATH_TO_RAW_TRACKING_CSVS",
+    "deepspt_models":            "../DeepSPT/_Data/Simulated_diffusion_tracks",
+    "cellline_results":          "REPLACE_WITH_CELLLINE_SPLIT_FINGERPRINT_ROOT",
+    "leukemia_split_results":    "REPLACE_WITH_LEUKEMIA_SPLIT_FINGERPRINT_ROOT",
+    "pleural_analysis_results":  "REPLACE_WITH_PLEURAL_ANALYSIS_ROOT",
+    "thesis_outputs":            "REPLACE_WITH_ABSOLUTE_PATH_TO_THESIS_FIGURES"
+  },
+
+  "outputs": {
+    "umap":                "UMAP",
+    "dendrograms":         "Dendrograms",
+    "cellline_comp":       "CellLine_Comparison",
+    "classification":      "Classification",
+    "feature_importance":  "Feature_Importance",
+    "hmm_training":        "HMM_Training",
+    "hmm_state_dist":      "HMM_State_Distributions",
+    "hmm_models_viz":      "HMM_Models",
+    "hmm_validation":      "HMM_Validation",
+    "hmm_transitions":     "HMM_Transitions",
+    "individual_tracks":   "Individual_Track_Examples",
+    "treatment":           "Treatment_Comparison",
+    "mutation":            "Mutation_Effects",
+    "edge_center":         "Edge_vs_Center",
+    "spatial":             "Spatial_Fingerprint",
+    "spatial_corr":        "Spatial_Metrics_Correlation",
+    "pleural_depth":       "Pleural_Track_Depth",
+    "photon":              "Photon_Count",
+    "pval_threshold":      "Pval_Threshold",
+    "dataset_composition": "Dataset_Composition",
+    "track_examples":      "Track_Examples",
+    "msd":                 "MSD_Analysis",
+    "steplength":          "Step_Length",
+    "diffusion_hist":      "Diffusion_Histograms",
+    "pleural_analysis":    "Pleural_Analysis",
+    "segmentation":        "Segmentation"
+  }
+}

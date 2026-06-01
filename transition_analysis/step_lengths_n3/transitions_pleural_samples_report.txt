@@ -1,0 +1,44 @@
+================================================================================
+STATE TRANSITION COUNT MATRIX
+================================================================================
+Total transitions: 619667
+
+From\To State       0 State       1 State       2 
+--------------------------------------------------
+State  0    24155    26893    19787 
+State  1    27055    91209    95659 
+State  2    19625    95821   219463 
+
+
+================================================================================
+TRANSITION PROBABILITY MATRIX (row-normalized)
+================================================================================
+
+From\To State    0.00% State  100.00% State  200.00% 
+-----------------------------------------------------
+State  0    34.10%    37.97%    27.93% 
+State  1    12.65%    42.64%    44.72% 
+State  2     5.86%    28.61%    65.53% 
+
+
+================================================================================
+SUMMARY STATISTICS
+================================================================================
+
+State 0:
+  Total outgoing transitions: 70835
+  Most frequent destination: State 1 (26893 times, 38.0%)
+  Self-loops (stay in same state): 24155 times (34.1%)
+  Least frequent destination: State 2 (19787 times, 27.9%)
+
+State 1:
+  Total outgoing transitions: 213923
+  Most frequent destination: State 2 (95659 times, 44.7%)
+  Self-loops (stay in same state): 91209 times (42.6%)
+  Least frequent destination: State 0 (27055 times, 12.6%)
+
+State 2:
+  Total outgoing transitions: 334909
+  Most frequent destination: State 2 (219463 times, 65.5%)
+  Self-loops (stay in same state): 219463 times (65.5%)
+  Least frequent destination: State 0 (19625 times, 5.9%)
