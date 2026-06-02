@@ -1,24 +1,22 @@
 # Thesis Analysis Codebase
 
-Condensed, chapter-structured version of the thesis analysis pipeline.
+A compact, chapter-structured codebase used for the analyses in the accompanying
+thesis. The scripts implement a DeepSPT-based fingerprinting pipeline for
+single-particle tracking data and downstream analyses: embedding and clustering
+(UMAP, dendrogram), classifier experiments (LOPOCV and feature importance),
+hidden Markov model (HMM) training and validation, clinical comparisons, and
+spatial / data-quality investigations. The repository produces the figures and
+CSV outputs used in the thesis; it is designed for reproducible, chapter-by-
+chapter execution rather than as a general-purpose toolkit.
 
-This folder publishes the thesis analysis scripts in chapter form. Legacy
-source folders such as `analysis/`, `hmm/`, `umap_analysis/`, `processing/`,
-`Segmentation/`, `visualization/`, and `paper/` are kept as reference where
-present, but the thesis tree is the curated entry point for GitHub review.
 
 ## Layout
 
 ```
 thesis/
   README.md                 <- this file
-  THESIS_OUTLINE.md         <- narrative chapter outline (ported from cleaned version)
-  METHODS.md                <- method-by-method reference (expanded from paper/METHODS_DOCUMENTATION.md)
-  AUDIT.md                  <- paper audit + parity notes
-  SOURCE_MAP.md             <- each script -> its original source file
   config.json               <- local paths (gitignored; copy from example)
   config.example.json       <- template
-  run_all.py                <- ordered runner per chapter
 
   utils/                    <- shared library (self-contained; no cross-imports)
     __init__.py               flat re-exports + utf-8 stdout guard
@@ -41,6 +39,16 @@ thesis/
   data_quality/        Chapter 8 - photon, p-value threshold, dataset composition
   supp_track_examples/   Supplementary - individual track examples, MSD fits
   supp_exploratory_extras/ Supplementary exploratory analyses
+
+How to use
+
+- Edit `config.json` (copy from `config.example.json`) to point to your local
+  data and results directories.
+- Place the original `DeepSPT` repository folder in this project root so
+  scripts that import `DeepSPT` on `sys.path` run correctly (see "DeepSPT
+  dependency" below).
+- Run the curated thesis pipeline with:
+
 ```
 
 ## Setup
@@ -61,9 +69,7 @@ thesis/
    Any path can be overridden with an environment variable `THESIS_<KEY>`,
    e.g. `THESIS_RESULTS_BASE=D:\alt\path`.
 
-2. Activate the `deepspt_gui` conda environment (or any env with
-   `numpy pandas matplotlib seaborn scikit-learn scipy tqdm umap-learn
-   hdbscan xgboost pomegranate networkx`).
+2. Activate the `deepspt_gui` conda environment 
 
 3. Verify:
 
@@ -71,39 +77,36 @@ thesis/
    python -m utils.config
    ```
 
+DeepSPT dependency
+
+- Download the original DeepSPT repository from GitHub(https://github.com/JKaestelHansen/DeepSPT (no model weights) or https://erda.ku.dk/archives/4c5adaaacc5c867f6450bcf89ec55a45/published-archive.html (including models)) and place the top-level `DeepSPT` folder in this project root (i.e. alongside this `README.md`).
+- Do NOT copy individual files into other locations — several thesis scripts expect the full `DeepSPT/` package to be available on `sys.path` at runtime. Placing the `DeepSPT` folder here makes it importable by the thesis scripts that require it (for example, `plot_msd_fits.py`).
+
+Quick install notes (Python, Conda and build tools for C++ need to be installed beforehand)
+
+- Create the conda environment from the provided `environment.yml`:
+
+```bash
+conda env create -f environment.yml -n deepspt_gui
+conda activate deepspt_gui
+```
+
+- Then install the pip requirements from `requirements.txt`:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+- After environment setup and placing the `DeepSPT` folder in the project root, verify configuration:
+
+```bash
+python -m utils.config
+```
+
+This project uses `THESIS_<KEY>` environment variables to override paths in `config.json` (for example `THESIS_RESULTS_BASE`).
+
    Prints every resolved path and `(OK)` / `(MISSING)` markers.
 
-## Running
-
-`run_all.py` runs a curated default set, not every script in the tree.
-Heavy, legacy, or duplicate scripts are intentionally left out of the default
-runner until they are cleaned up or explicitly re-enabled.
-
-Everything in default order:
-
-```bash
-python run_all.py
-```
-
-A single chapter:
-
-```bash
-python run_all.py --chapter exploratory
-```
-
-One script:
-
-```bash
-python run_all.py --only multi_level_umap.py
-```
-
-List without executing:
-
-```bash
-python run_all.py --list
-```
-
-Results are appended to `run_log.txt`, which stays local and ignored.
 
 ## Coding conventions
 
@@ -123,53 +126,3 @@ Results are appended to `run_log.txt`, which stays local and ignored.
 * All file I/O opens with `encoding='utf-8'`; no bare `open(path, 'w')`.
 
 * Random seed 42 throughout (UMAP, classifiers, HDBSCAN deterministic setup).
-
-## Relation to `paper/` and `cleaned version/`
-
-* `paper/` is the polished paper-scope subset where present.  Some thesis
-  scripts were copied from there, others were condensed from sibling originals.
-  See `SOURCE_MAP.md` and `AUDIT.md` for provenance and diff notes.
-
-* `cleaned version/` is the older consolidation attempt.  It is left in
-  place as an archive; nothing here depends on it.  Its useful helpers
-  (`io_helpers.py`, `dr_clustering.py`, `track_processing.py`,
-  `statistics.py`, superset `data_loader.py`) were absorbed into
-  `thesis/utils/` so the two trees never have to be kept in sync.
-
-* `visual_report_generator.py` is a standalone helper for concise visual
-  reports.  It does not depend on the default runner.
-
-## Generated / Local Files
-
-Do not commit these paths:
-
-* `thesis/config.json`
-* `thesis/run_log.txt`
-* `thesis/__pycache__/`
-* `thesis/transition_analysis/`
-* `thesis/data_quality/figures/`
-
-* Sibling originals under `analysis/`, `hmm/`, `umap_analysis/`,
-  `processing/`, `Segmentation/`, `visualization/` are the source of truth
-  for figure *content*.  `SOURCE_MAP.md` lists, per thesis script, which
-  original it came from and which sys.path edits were applied.
-
-## Known residual issues
-
-See `AUDIT.md`.  Short version:
-
-* A handful of supplementary scripts (`pval_per_cell.py`,
-  `compare_treated_untreated.py`) run their entire pipeline at module level
-  instead of inside a `main()` guard.  They still work when invoked with
-  `python <file>`, but cannot be safely `import`-tested.  Condensing them is
-  tracked as a future clean-up.
-
-* `plot_msd_fits.py` needs the repo-level `DeepSPT/` folder on
-  `sys.path`; the script adds it automatically, but the module will raise
-  at runtime if DeepSPT is missing.
-
-## Validation Status
-
-* Default runner target syntax: 25 scripts, 0 syntax failures.
-* Full-tree syntax check still finds legacy failures outside default runner.
-* Broad legacy repair is deferred; only publish-safe cleanup is in scope here.
